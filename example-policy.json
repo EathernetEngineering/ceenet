@@ -1,0 +1,35 @@
+{
+	"release":"100",
+	"product":"ceemppm-device",
+	"schema-version":1,
+	"retry": [{
+		"default": {
+		"backoff": [1000,2000,3000,5000,10000],
+		"conceal":5,
+		"jitterpc":20,
+		"svalidping":300,
+		"svalidhup":310}
+		}],
+	"certs": [{
+		"backend_ca": "MIID2DCCAsCgAwIBAgIUet2rFXg0AmQJmU8RsBKBpdVM/wMwDQYJKoZIhvcNAQELBQAwcDELMAkGA1UEBhMCQVUxGDAWBgNVBAgMD05ldyBTb3V0aCBXYWxlczEPMA0GA1UEBwwGU3lkbmV5MQwwCgYDVQQKDANjZWUxDTALBgNVBAsMBG1wcG0xGTAXBgNVBAMMEG1wcG0tc3RhdGlvbi5kZXYwHhcNMjUxMjA2MDgwNjMyWhcNMjYxMjA2MDgwNjMyWjBwMQswCQYDVQQGEwJBVTEYMBYGA1UECAwPTmV3IFNvdXRoIFdhbGVzMQ8wDQYDVQQHDAZTeWRuZXkxDDAKBgNVBAoMA2NlZTENMAsGA1UECwwEbXBwbTEZMBcGA1UEAwwQbXBwbS1zdGF0aW9uLmRldjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5xG7mhyxLTyYSjlLLS7ltfjLbhQBmnaiEJZvoKpZXcsxijcxhBHaC3T5HkUL/psQr13DwID2gkhWLKo1ZqHktvksX9G/3Ss9t7ilxF0WlBFTlODFYsFMo6vIAEaezQv23ux2/wyVSIEf3TBUJXUiAZQuYv+eSR8Yrjuzruav2XaFj18TfUNM7Nvnsy698bDfsCS56jZpqQMHnJwBGEow9TnGEBO4Uk3a9p2r1+h14Zl+bPWHoS4sGN9yknf8RRMiKnDvYCYihNyeZaS1By/8nAjr1wBQNhoqEDZK3QAAQ61ejyTr9031HWdoO+datdzW/4Z5Y4utP44jSK0HgoZaUCAwEAAaNqMGgwRwYDVR0RBEAwPoIQbXBwbS1zdGF0aW9uLmRldoIUd3d3Lm1wcG0tc3RhdGlvbi5kZXaCFGFwaS5tcHBtLXN0YXRpb24uZGV2MB0GA1UdDgQWBBTvDadgC2fTskWNT0LUDp8ZcjlqozANBgkqhkiG9w0BAQsFAAOCAQEAh+BUWMiS7q0PZwpBxTtphbOQDTaHUTyRoGAZlHLQkzDWJP3CNfmivXwbOzciD/deC7hXfglHY2AYJtKnXjiCgolKAhbBtVRBsidiHlD1LD2M3L/R//+1qgn2I4VWIWJHWuKpfkxqhD5NKhp7jId1IXanoSs6upjYxYQ79UwRZvA5qEIeaODA6/Fuc3ktOzZEbBimI2p5kjkgo1B0TmvgVKycpWwXX7T1d2ciSd4ERDyiu43jc7WJ92e2DAuOSj1LXF1A/EqzcPEW9twD2XEUFm+QpjNL4zLKij205kKoSv5CxP52fBm0pzGlfvg7vG4qPaPfwAQKCyNRkWMt7Jdlew=="
+	}],
+	"trust_stores": [{
+		"name": "backend_ca_store",
+		"stack": [ "backend_ca" ]
+	}],
+	"s": [{
+		"telemetry": {
+			"endpoint": "api.mppm-station.dev",
+			"port": 8043,
+			"protocol":"H2",
+			"retry": "default",
+			"tls_trust_store": "backend_ca_store",
+			"metadata": [{
+				"mime": "Sec-WebSocket-Protocol:",
+				"method": "POST",
+				"path": "/st"
+			}],
+			"tls":true
+		}
+	}]
+}
